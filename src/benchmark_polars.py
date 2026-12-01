@@ -42,13 +42,12 @@ time_pl_group = time.perf_counter() - start
 
 # 4.Сортировка
 start = time.perf_counter()
-pdf_sorted = pdf.sort_values(by="Price", ascending=False)  # <-- Заменили pdf_grouped на pdf
+pdf_sorted = pdf.sort_values(by="Price", ascending=False)  
 time_pd_sort = time.perf_counter() - start
 
 start = time.perf_counter()
-pldf_sorted = pldf.sort("Price", descending=True)  # <-- Заменили pldf_grouped на pldf и поставили нативный метод Polars
+pldf_sorted = pldf.sort("Price", descending=True)  
 time_pl_sort = time.perf_counter() - start
-
 
 # 5. Соединение таблиц 
 ref_data = pd.DataFrame(

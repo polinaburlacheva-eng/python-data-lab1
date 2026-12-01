@@ -7,7 +7,8 @@ STEAM_SCHEMA = {
     "Peak CCU": "int32",
     "Required age": "float32", 
     "Price": "float32",  
-    "DiscountDLC count": "int16",
+    "Discount": "int16",
+    "DLC count": "int16",    
     "Windows": "boolean",
     "Mac": "boolean",
     "Linux": "boolean",
@@ -25,3 +26,5 @@ STEAM_SCHEMA = {
     "Publishers": "category",  # повторяющиеся издатели в категорию
     "Genres": "category",      # жанры в категорию
 }
+
+

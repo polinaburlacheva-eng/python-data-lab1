@@ -13,6 +13,22 @@ path_feather = dir_interim / "games.feather"
 path_parquet = dir_interim / "games.parquet"
 
 df = pd.read_csv(input_csv, index_col=False)
+
+# Получаем названия столбцов
+columns = pd.read_csv(input_csv, nrows=0).columns.tolist()
+
+# Разделяем два склеенных названия
+idx = columns.index("DiscountDLC count")
+columns[idx:idx + 1] = ["Discount", "DLC count"]
+
+# Читаем CSV с исправленными названиями
+df = pd.read_csv(
+    input_csv,
+    header=0,
+    names=columns,
+    index_col=False
+)
+
 csv_read_time = time.perf_counter()
 #Перезамер для чистоты 
 start = time.perf_counter()

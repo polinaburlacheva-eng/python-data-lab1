@@ -14,12 +14,25 @@ def run_sqlite_benchmark():
     print("1. ЗАГРУЗКА В SQLITE И НОРМАЛИЗАЦИЯ")
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
-    num_cols = ["appid", "required_age", "peak_ccu", "positive", "negative", "achievements", "recommendations", "average_playtime_forever", "average_playtime_two_weeks", "median_playtime_forever", "median_playtime_two_weeks", "discountdlc_count", "price"]
+    num_cols = [
+    "required_age",
+    "peak_ccu",
+    "positive",
+    "negative",
+    "achievements",
+    "recommendations",
+    "average_playtime_forever",
+    "average_playtime_two_weeks",
+    "median_playtime_forever",
+    "median_playtime_two_weeks",
+    "discount",
+    "dlc_count",
+    "price"]
     for col in num_cols:
         if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
-            if col != "appid" and col != "price":
-                df[col] = df[col].astype(int)
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+            if col != "price":
+                df[col] = df[col].fillna(0).astype(int)
 
     if "appid" in df.columns:
         df = df.dropna(subset=["appid"])

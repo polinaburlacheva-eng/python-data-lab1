@@ -174,8 +174,8 @@ def detect_anomalies(df: pd.DataFrame, target_col: str) -> dict:
     q1 = float(valid.quantile(0.25))
     q3 = float(valid.quantile(0.75))
     iqr = q3 - q1
-    lower_iqr = q1 - 1.5 * iqr
-    upper_iqr = q3 + 1.5 * iqr
+    lower_iqr = q1 - 3 * iqr
+    upper_iqr = q3 + 3 * iqr
     mask_iqr = (series < lower_iqr) | (series > upper_iqr)
     count_iqr = int(mask_iqr.sum())
 
@@ -184,7 +184,7 @@ def detect_anomalies(df: pd.DataFrame, target_col: str) -> dict:
     std_val = float(valid.std())
     if std_val > 0:
         z_scores = (series - mean_val) / std_val
-        mask_z = z_scores.abs() > 3
+        mask_z = z_scores.abs() > 3.5
     else:
         mask_z = pd.Series(False, index=df.index)
     count_z = int(mask_z.sum())

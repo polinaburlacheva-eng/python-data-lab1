@@ -53,6 +53,25 @@ def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     )
     return df
 
+def remove_empty_names(df: pd.DataFrame) -> pd.DataFrame:
+    """Удаление записей, у которых отсутствует название игры."""
+    df = df.copy()
+
+    if "name" in df.columns:
+        initial_rows = len(df)
+
+        df["name"] = df["name"].astype("string").str.strip()
+
+        df = df.dropna(subset=["name"])
+        df = df[df["name"] != ""]
+
+        removed = initial_rows - len(df)
+
+        logging.info(
+            f"Удалены записи без названия игры: {removed}"
+        )
+
+    return df
 
 def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     """3. Удаление полных дубликатов и дубликатов по ключу appid."""
@@ -132,9 +151,9 @@ def clean_pipeline(input_path: Path, output_path: Path) -> pd.DataFrame:
     df_raw = pd.read_parquet(input_path)
     initial_count = len(df_raw)
 
-   
     df = normalize_column_names(df_raw)
     df = handle_missing_values(df)
+    df = remove_empty_names(df)
     df = remove_duplicates(df)
     df = normalize_categories(df)
     df = validate_and_filter_outliers(df)

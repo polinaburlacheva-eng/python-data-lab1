@@ -1,14 +1,10 @@
 .venv/
 venv/
-
 data/
-plots/
-
 __pycache__/
 *.pyc
-
 .ipynb_checkpoints/
-
 .vscode/
-
 .env
+plots/
+models/

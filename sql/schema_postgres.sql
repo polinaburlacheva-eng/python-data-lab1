@@ -1,13 +1,17 @@
+
 -- DDL Схема данных PostgreSQL (Steam Games Dataset - 3NF)
+
 -- Удаляем старые таблицы в правильном порядке
 DROP TABLE IF EXISTS games_pg CASCADE;
 DROP TABLE IF EXISTS publishers CASCADE;
 DROP TABLE IF EXISTS genres CASCADE;
+
 -- 1. Справочник издателей
 CREATE TABLE publishers (
     publisher_id SERIAL PRIMARY KEY,
     publisher_name TEXT UNIQUE NOT NULL
 );
+
 -- 2. Справочник жанров
 CREATE TABLE genres (
     genre_id SERIAL PRIMARY KEY,
@@ -23,7 +27,8 @@ CREATE TABLE games_pg (
     peak_ccu INTEGER,
     required_age DOUBLE PRECISION,
     price NUMERIC(10, 2),
-    discountdlc_count INTEGER,
+    discount SMALLINT,
+    dlc_count SMALLINT,
     about_the_game TEXT,
     supported_languages TEXT,
     full_audio_languages TEXT,
@@ -63,7 +68,6 @@ CREATE TABLE games_pg (
         REFERENCES genres(genre_id)
         ON DELETE SET NULL
 );
-
 
 -- 4. Индекс для ускорения выборок по дате выпуска
 CREATE INDEX idx_pg_release_date

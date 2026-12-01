@@ -1,4 +1,3 @@
-
 import io
 import time
 from pathlib import Path
@@ -36,7 +35,8 @@ int_columns = [
     "negative",
     "achievements",
     "recommendations",
-    "discountdlc_count"
+    "discount",
+    "dlc_count"
 ]
 
 float_columns = [
@@ -55,7 +55,7 @@ for col in int_columns:
     if col in df.columns:
         df[col] = pd.to_numeric(
             df[col], errors="coerce"
-        ).fillna(0).astype("int64")
+            ).astype("Int64")
 
 for col in float_columns:
     if col in df.columns:
@@ -96,12 +96,6 @@ if "genres" in df.columns:
 else:
     df["genre_name"] = None
     genres_df = pd.DataFrame(columns=["genre_name"])
-
-if "genres" in df.columns:
-    df["genres"] = df["genres"].fillna("Unknown").astype(str)
-    genres_df = pd.DataFrame({
-        "genre_name": df["genres"].unique()
-    })
 
 print("\nОчистка таблиц в PostgreSQL перед загрузкой...")
 

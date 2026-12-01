@@ -12,6 +12,7 @@ df = pd.read_parquet(path_parquet)
 read_time_before = time.perf_counter() - start
 
 mem_before = df.memory_usage(deep=True).sum() / 1024**2
+
 file_size_before = path_parquet.stat().st_size / 1024 / 1024
 
 start = time.perf_counter()

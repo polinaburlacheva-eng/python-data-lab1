@@ -49,17 +49,49 @@ python src/load_postgres.py
 ## Структура проекта
 
 Python_Data_lab1/
+│
+├── .venv/
+├── .vscode/
+│
 ├── data/
-│   ├── raw/         # Исходный неподготовленный набор данных (steam.csv)
-│   ├── interim/     # Промежуточные форматы для профилирования (pickle, feather, parquet)
-│   └── processed/   # Финальные очищенные данные (cleaned_steam.parquet)
+│   ├── raw/
+│   │   └── steam.csv
+│   ├── interim/
+│   └── processed/
+│       ├── cleaned.parquet
+│       └── features.parquet        
+│
+├── logs/
+│   └── pipeline.log
+│
+├── notebooks/
+│   ├── 01_overview.ipynb
+│   ├── 02_cleaning.ipynb
+│   ├── 03_eda.ipynb
+│   ├── 04_stats.ipynb              
+│
+├── plots/
+│
 ├── sql/
-│   ├── schema_sqlite.sql    # DDL-схема и индексы для SQLite
-│   └── schema_postgres.sql  # DDL-схема и индексы для PostgreSQL
+│   ├── schema_sqlite.sql
+│   └── schema_postgres.sql
+│
 ├── src/
-│   ├── data_cleaning.py     # Модуль очистки данных и логирования потерь
-│   ├── load_sqlite.py       # Пайплайн загрузки и бенчмаркинга SQLite
-│   └── load_postgres.py     # Пайплайн загрузки и бенчмаркинга PostgreSQL
-├── .env.example             # Шаблон переменных окружения
-├── main.py                  # Главный скрипт автоматического запуска сквозного пайплайна
-└── README.md                # Документация проекта
+│   ├── cleaning.py
+│   ├── load_sqlite.py
+│   ├── load_postgres.py
+│   ├── stats.py                     
+│   ├── series.py                  
+│   ├── features.py                  
+│   ├── clusters.py                   
+│   └── models.py                     
+│
+├── models/                            
+│
+├── .env.example
+├── .gitignore
+├── DATASET.md
+├── FEATURES.md                      
+├── Google_colabLab1.ipynb
+├── pyproject.toml
+└── poetry.lock
