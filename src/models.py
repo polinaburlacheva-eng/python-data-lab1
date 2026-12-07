@@ -150,7 +150,138 @@ def run_regression(features):
         "y_train": y_train,
         "y_test": y_test
     }
+#12 шаг
+def check_overfitting(regression):
+    X_train = regression["X_train"]
+    X_test = regression["X_test"]
+    y_train = regression["y_train"]
+    y_test = regression["y_test"]
 
+    depths = [1, 2, 4, 8, 16, None]
+
+    rows = []
+
+    for depth in depths:
+        model = Pipeline([
+            ("imputer", SimpleImputer(strategy="median")),
+            ("tree", DecisionTreeRegressor(
+                max_depth=depth,
+                random_state=42
+            ))
+        ])
+
+        model.fit(X_train, y_train)
+
+        train_pred = model.predict(X_train)
+        test_pred = model.predict(X_test)
+
+        train_mae = mean_absolute_error(y_train, train_pred)
+        test_mae = mean_absolute_error(y_test, test_pred)
+
+        rows.append({
+            "Глубина дерева": (
+                "Без ограничения" if depth is None else depth
+            ),
+            "Обучающая часть": train_mae,
+            "Тестовая часть": test_mae
+        })
+
+    return pd.DataFrame(rows)
+
+## 13 шаг
+def save_models_and_importance(regression, classification):
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+    regression_results = regression["table"]
+    classification_results = classification["table"]
+
+    best_regression_name = regression_results.loc[
+        regression_results["Test MAE"].idxmin(),
+        "Model"
+    ]
+
+    best_classification_name = classification_results.loc[
+        classification_results["Test F1 macro"].idxmax(),
+        "Модель"
+    ]
+
+    best_regression_model = regression["models"][best_regression_name]
+    best_classification_model = classification["models"][
+        best_classification_name
+    ]
+
+    joblib.dump(
+        best_regression_model,
+        MODELS_DIR / "regressor.joblib"
+    )
+
+    joblib.dump(
+        best_classification_model,
+        MODELS_DIR / "classifier.joblib"
+    )
+
+    regression_importance = permutation_importance(
+        best_regression_model,
+        regression["X_test"],
+        regression["y_test"],
+        scoring="neg_mean_absolute_error",
+        n_repeats=5,
+        random_state=42,
+        n_jobs=1
+    )
+
+    classification_importance = permutation_importance(
+        best_classification_model,
+        classification["X_test"],
+        classification["y_test"],
+        scoring="f1_macro",
+        n_repeats=5,
+        random_state=42,
+        n_jobs=1
+    )
+
+    def get_top_features(X_test, importance):
+        top_indices = np.argsort(
+            importance.importances_mean
+        )[::-1][:10]
+
+        return [
+            {
+                "feature": X_test.columns[i],
+                "importance": float(
+                    importance.importances_mean[i]
+                )
+            }
+            for i in top_indices
+        ]
+
+    importance_data = {
+        "regression": get_top_features(
+            regression["X_test"],
+            regression_importance
+        ),
+        "classification": get_top_features(
+            classification["X_test"],
+            classification_importance
+        )
+    }
+
+    with open(
+        MODELS_DIR / "importance.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            importance_data,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    print("Лучшая модель регрессии:", best_regression_name)
+    print("Лучшая модель классификации:", best_classification_name)
+    print("Модели сохранены в:", MODELS_DIR)
+    print("Важность признаков сохранена в importance.json")
 
 
 def run_classification(features, clean):
@@ -278,7 +409,6 @@ def main():
     features = pd.read_parquet(FEATURES_PATH) 
     clean = pd.read_parquet(CLEAN_PATH)
 
-
     regression = run_regression(features) 
     classification = run_classification(features, clean)
     print("Регрессия:")
@@ -287,7 +417,7 @@ def main():
     print("\nКлассификация:")
     print(classification["table"].to_string(index=False))
 
-
+    save_models_and_importance(regression, classification)
 if __name__ == "__main__":
     main()
  
