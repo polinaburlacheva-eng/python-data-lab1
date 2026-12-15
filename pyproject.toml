@@ -7,7 +7,10 @@ dependencies = [
     "pandas",
     "polars",
     "pyarrow",
-    "matplotlib"
+    "matplotlib",
+    "fastapi (>=0.168.1,<0.169.0)",
+    "uvicorn (>=0.57.0,<0.58.0)",
+    "httpx (>=0.29.0,<0.30.0)"
 ]
 
 [build-system]
@@ -19,5 +22,6 @@ package-mode = false
 [dependency-groups]
 dev = [
     "jupyter (>=1.1.1,<2.0.0)",
-    "ipykernel (>=7.3.0,<8.0.0)"
+    "ipykernel (>=7.3.0,<8.0.0)",
+    "pytest (>=9.2.0,<10.0.0)"
 ]
